@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tıklama Sayacı</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            padding: 20px;
+        }
+        
+        .container {
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            padding: 40px;
+            text-align: center;
+            max-width: 500px;
+            width: 100%;
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 2.5rem;
+        }
+        
+        .counter-display {
+            font-size: 6rem;
+            font-weight: bold;
+            color: #2575fc;
+            margin: 30px 0;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .click-button {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            margin-bottom: 20px;
+        }
+        
+        .click-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .click-button:active {
+            transform: translateY(1px);
+        }
+        
+        .reset-button {
+            background-color: #f8f9fa;
+            color: #6c757d;
+            border: 1px solid #dee2e6;
+            padding: 10px 25px;
+            font-size: 1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .reset-button:hover {
+            background-color: #e9ecef;
+        }
+        
+        .info {
+            margin-top: 30px;
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Tıklama Sayacı</h1>
+        <div class="counter-display" id="counter">0</div>
+        <button class="click-button" id="clickBtn">TIKLA!</button>
+        <br>
+        <button class="reset-button" id="resetBtn">Sıfırla</button>
+        <p class="info">Sayacınız tarayıcınızda saklanır, sayfayı kapatsanız bile kaybolmaz.</p>
+    </div>
+
+    <script>
+        // Sayfa yüklendiğinde sayacı localStorage'dan al
+        document.addEventListener('DOMContentLoaded', function() {
+            const counterElement = document.getElementById('counter');
+            const clickButton = document.getElementById('clickBtn');
+            const resetButton = document.getElementById('resetBtn');
+            
+            // localStorage'dan sayacı al veya 0 olarak başlat
+            let count = localStorage.getItem('clickCount') || 0;
+            counterElement.textContent = count;
+            
+            // Tıklama butonuna tıklandığında
+            clickButton.addEventListener('click', function() {
+                count++;
+                counterElement.textContent = count;
+                // Sayacı localStorage'a kaydet
+                localStorage.setItem('clickCount', count);
+                
+                // Animasyon efekti
+                counterElement.style.transform = 'scale(1.2)';
+                setTimeout(() => {
+                    counterElement.style.transform = 'scale(1)';
+                }, 200);
+            });
+            
+            // Sıfırlama butonuna tıklandığında
+            resetButton.addEventListener('click', function() {
+                if(confirm('Sayacı sıfırlamak istediğinizden emin misiniz?')) {
+                    count = 0;
+                    counterElement.textContent = count;
+                    localStorage.setItem('clickCount', count);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
